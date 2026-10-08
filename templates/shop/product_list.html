@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<p>
+  <a class="btn ghost" href="{% url 'shop:product_list' %}">All</a>
+  {% for c in categories %}
+    <a class="btn ghost" href="?category={{ c.slug }}">{{ c.name }}</a>
+  {% endfor %}
+</p>
+<div class="grid">
+  {% for product in products %}
+    <div class="card">
+      <h3><a href="{% url 'shop:product_detail' product.slug %}">{{ product.name }}</a></h3>
+      <p class="muted">{{ product.description|truncatechars:70 }}</p>
+      <p class="price">{{ product.price }} Toman</p>
+      <p class="muted">{% if product.in_stock %}In stock: {{ product.stock }}{% else %}Out of stock{% endif %}</p>
+      {% if product.in_stock %}
+      <form method="post" action="{% url 'shop:cart_add' product.id %}">{% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" />
+        <button type="submit">Add to cart</button>
+      </form>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>No products yet. Add some in the admin.</p>
+  {% endfor %}
+</div>
+{% endblock %}

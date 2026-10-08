@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Payment result{% endblock %}
+{% block content %}
+<h1>Payment {{ order.status|title }}</h1>
+<p>Order <b>#{{ order.id }}</b> — total <span class="price">{{ order.total }} Toman</span></p>
+{% if order.status == "paid" %}
+  <p>Reference: <b>{{ order.ref_id }}</b></p>
+  <p class="muted">Thank you — your payment was verified successfully.</p>
+{% elif order.status == "failed" %}
+  <p class="muted">The payment was not completed. You can try again from your cart.</p>
+{% else %}
+  <p class="muted">Current status: {{ order.get_status_display }}.</p>
+{% endif %}
+<p><a class="btn ghost" href="{% url 'shop:product_list' %}">Back to shop</a></p>
+{% endblock %}
